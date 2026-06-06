@@ -1,0 +1,17 @@
+{
+  "name": "texometric-plugin",
+  "version": "1.0.0",
+  "description": "Figma plugin for generating isometric projections.",
+  "main": "code.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json --watch"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {},
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.104.0",
+    "typescript": "^5.6.2"
+  }
+}

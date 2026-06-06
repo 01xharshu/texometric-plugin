@@ -1,0 +1,12 @@
+{
+  "name": "Texometric",
+  "id": "123456789",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "reasoning": "This plugin does not make network requests."
+  }
+}

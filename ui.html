@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  body {
+    background: #d4d4d4;
+    background-image: linear-gradient(to bottom, #ececec, #c8c8c8);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    margin: 0;
+    user-select: none;
+    overflow: hidden;
+  }
+  html { height: 100%; }
+  .panel {
+    background: linear-gradient(to bottom, #e0e0e0, #cfcfcf);
+    border: 1px solid #b0b0b0;
+    border-top: 1px solid #fcfcfc;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 
+      0 4px 8px rgba(0,0,0,0.2),
+      inset 0 1px 2px rgba(255,255,255,0.8);
+    display: flex;
+    gap: 16px;
+  }
+  button {
+    width: 64px;
+    height: 64px;
+    border-radius: 6px;
+    border: 1px solid #999;
+    background: linear-gradient(to bottom, #f0f0f0, #d4d4d4);
+    box-shadow: 
+      0 2px 4px rgba(0,0,0,0.1),
+      inset 0 1px 0 rgba(255,255,255,0.9),
+      inset 0 -1px 0 rgba(0,0,0,0.05);
+    color: #333;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.05s ease;
+    outline: none;
+  }
+  button:active {
+    background: linear-gradient(to bottom, #d4d4d4, #e8e8e8);
+    box-shadow: 
+      inset 0 2px 4px rgba(0,0,0,0.2),
+      0 1px 0 rgba(255,255,255,0.5);
+    border: 1px solid #888;
+    color: #000;
+    padding-top: 2px;
+  }
+  .icon {
+    width: 20px;
+    height: 20px;
+    margin-bottom: 6px;
+    background: #666;
+    border: 1px solid #444;
+    border-radius: 2px;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.3), 0 1px 0 rgba(255,255,255,0.8);
+    transition: transform 0.2s;
+  }
+  
+  /* CSS representation of Isometric projections */
+  #left .icon { transform: rotate(-30deg) skewX(-30deg) scaleY(0.86062); }
+  #top .icon { transform: rotate(-30deg) skewX(30deg) scaleY(0.86062); }
+  #right .icon { transform: rotate(30deg) skewX(30deg) scaleY(0.86062); }
+  
+  button:hover .icon {
+    background: #007aff;
+    border-color: #0056b3;
+  }
+</style>
+</head>
+<body>
+  <div class="panel">
+    <button id="left">
+      <div class="icon"></div>
+      Left
+    </button>
+    <button id="top">
+      <div class="icon"></div>
+      Top
+    </button>
+    <button id="right">
+      <div class="icon"></div>
+      Right
+    </button>
+  </div>
+  
+  <script>
+    document.getElementById('left').onclick = () => {
+      parent.postMessage({ pluginMessage: { type: 'apply-iso', direction: 'left' } }, '*');
+    };
+    document.getElementById('top').onclick = () => {
+      parent.postMessage({ pluginMessage: { type: 'apply-iso', direction: 'top' } }, '*');
+    };
+    document.getElementById('right').onclick = () => {
+      parent.postMessage({ pluginMessage: { type: 'apply-iso', direction: 'right' } }, '*');
+    };
+  </script>
+</body>
+</html>
