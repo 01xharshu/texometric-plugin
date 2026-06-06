@@ -14,20 +14,16 @@
     height: 100%;
     margin: 0;
     user-select: none;
-    overflow: hidden;
+    overflow: auto;
   }
   html { height: 100%; }
-  .panel {
-    background: linear-gradient(to bottom, #e0e0e0, #cfcfcf);
-    border: 1px solid #b0b0b0;
-    border-top: 1px solid #fcfcfc;
-    border-radius: 8px;
-    padding: 16px;
-    box-shadow: 
-      0 4px 8px rgba(0,0,0,0.2),
-      inset 0 1px 2px rgba(255,255,255,0.8);
+  .container {
     display: flex;
-    gap: 16px;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 300px;
+    padding: 16px;
   }
   button {
     width: 64px;
@@ -42,7 +38,7 @@
     color: #333;
     text-shadow: 0 1px 0 rgba(255,255,255,0.8);
     font-weight: 600;
-    font-size: 13px;
+    font-size: 11px;
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -68,46 +64,139 @@
     border: 1px solid #444;
     border-radius: 2px;
     box-shadow: inset 0 1px 2px rgba(0,0,0,0.3), 0 1px 0 rgba(255,255,255,0.8);
-    transition: transform 0.2s;
+    transition: transform 0.2s, background 0.2s, border-color 0.2s;
   }
   
-  /* CSS representation of Isometric projections */
+  /* Isometric icons */
   #left .icon { transform: rotate(-30deg) skewX(-30deg) scaleY(0.86062); }
   #top .icon { transform: rotate(-30deg) skewX(30deg) scaleY(0.86062); }
   #right .icon { transform: rotate(30deg) skewX(30deg) scaleY(0.86062); }
   
-  button:hover .icon {
-    background: #007aff;
-    border-color: #0056b3;
+  /* Path icons */
+  #circle .icon { border-radius: 50%; background: transparent; border: 3px solid #666; width: 14px; height: 14px; }
+  #arch .icon { border-radius: 12px 12px 0 0; background: transparent; border: 3px solid #666; border-bottom: none; width: 14px; height: 7px; margin-top: 7px; margin-bottom: 6px; }
+  #bowl .icon { border-radius: 0 0 12px 12px; background: transparent; border: 3px solid #666; border-top: none; width: 14px; height: 7px; margin-top: 3px; margin-bottom: 10px; }
+  
+  #wave .icon { 
+    background: transparent; border: none; position: relative; width: 16px; height: 10px; margin-top: 4px; margin-bottom: 6px; box-shadow: none;
   }
+  #wave .icon::before, #wave .icon::after {
+    content: ''; position: absolute; width: 7px; height: 6px; border: 3px solid #666;
+  }
+  #wave .icon::before { border-radius: 8px 8px 0 0; border-bottom: none; left: 0; top: 0; }
+  #wave .icon::after { border-radius: 0 0 8px 8px; border-top: none; left: 9px; top: 3px; }
+  
+  #vertical .icon { width: 4px; height: 16px; }
+  #slant .icon { width: 16px; height: 4px; transform: rotate(-30deg); }
+  
+  #zigzag .icon {
+    background: transparent; border: none; width: 16px; height: 16px; box-shadow: none; position: relative;
+  }
+  #zigzag .icon::before {
+    content: ''; position: absolute; width: 100%; height: 50%; border-bottom: 3px solid #666; border-top: 3px solid #666; transform: skewY(-30deg);
+  }
+  
+  #square .icon { background: transparent; border: 3px solid #666; width: 12px; height: 12px; }
+  
+  #triangle .icon {
+    background: transparent; border: none; box-shadow: none;
+    width: 0; height: 0; 
+    border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 14px solid #666;
+  }
+
+  #spiral .icon {
+    background: transparent; border: none; box-shadow: none; position: relative; width: 16px; height: 16px;
+  }
+  #spiral .icon::before {
+    content: '@'; font-family: monospace; font-size: 24px; color: #666; font-weight: bold; line-height: 16px; text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+  }
+
+
+
+  /* Clear button */
+  #clear {
+    width: 100%; height: 40px; flex-direction: row; gap: 8px; font-size: 14px; color: #b33; border-color: #a77; margin-top: 8px;
+  }
+  #clear:hover { color: #e33; }
+  #clear .icon {
+    width: 12px; height: 12px; margin: 0; background: transparent; border: none; box-shadow: none; position: relative;
+  }
+  #clear .icon::before, #clear .icon::after {
+    content: ''; position: absolute; width: 14px; height: 3px; background: #b33; top: 4px; left: -1px; border-radius: 2px;
+  }
+  #clear .icon::before { transform: rotate(45deg); }
+  #clear .icon::after { transform: rotate(-45deg); }
+  
+  button:hover .icon { background: #007aff; border-color: #0056b3; }
+  #circle:hover .icon, #arch:hover .icon, #bowl:hover .icon, #wave:hover .icon, #zigzag:hover .icon, #square:hover .icon, #clear:hover .icon { background: transparent; }
+  #wave:hover .icon::before, #wave:hover .icon::after { border-color: #0056b3; }
+  #zigzag:hover .icon::before { border-color: #0056b3; }
+  #triangle:hover .icon { border-bottom-color: #007aff; }
+  #spiral:hover .icon::before { color: #007aff; }
+  #clear:hover .icon::before, #clear:hover .icon::after { background: #e33; }
 </style>
 </head>
 <body>
-  <div class="panel">
+  <div class="container">
     <button id="left">
-      <div class="icon"></div>
-      Left
+      <div class="icon"></div>Left
     </button>
     <button id="top">
-      <div class="icon"></div>
-      Top
+      <div class="icon"></div>Top
     </button>
     <button id="right">
+      <div class="icon"></div>Right
+    </button>
+    
+    <!-- Path Options -->
+    <button id="circle">
+      <div class="icon"></div>Circle
+    </button>
+    <button id="arch">
+      <div class="icon"></div>Arch
+    </button>
+    <button id="bowl">
+      <div class="icon"></div>Bowl
+    </button>
+    <button id="wave">
+      <div class="icon"></div>Wave
+    </button>
+    <button id="vertical">
+      <div class="icon"></div>Vertical
+    </button>
+    <button id="slant">
+      <div class="icon"></div>Slant
+    </button>
+    <button id="zigzag">
+      <div class="icon"></div>ZigZag
+    </button>
+    <button id="square">
+      <div class="icon"></div>Square
+    </button>
+    <button id="triangle">
+      <div class="icon"></div>Triangle
+    </button>
+    <button id="spiral">
+      <div class="icon"></div>Spiral
+    </button>
+
+    
+    <button id="clear">
       <div class="icon"></div>
-      Right
+      Clear Transform
     </button>
   </div>
   
   <script>
-    document.getElementById('left').onclick = () => {
-      parent.postMessage({ pluginMessage: { type: 'apply-iso', direction: 'left' } }, '*');
-    };
-    document.getElementById('top').onclick = () => {
-      parent.postMessage({ pluginMessage: { type: 'apply-iso', direction: 'top' } }, '*');
-    };
-    document.getElementById('right').onclick = () => {
-      parent.postMessage({ pluginMessage: { type: 'apply-iso', direction: 'right' } }, '*');
-    };
+    const btns = [
+      'left', 'top', 'right', 'circle', 'arch', 'bowl', 'wave', 
+      'vertical', 'slant', 'zigzag', 'square', 'triangle', 'spiral', 'clear'
+    ];
+    btns.forEach(dir => {
+      document.getElementById(dir).onclick = () => {
+        parent.postMessage({ pluginMessage: { type: 'apply-iso', direction: dir } }, '*');
+      };
+    });
   </script>
 </body>
 </html>
